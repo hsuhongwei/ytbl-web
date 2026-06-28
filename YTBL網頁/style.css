@@ -1,0 +1,15 @@
+/* 左側主視覺橫幅 - 使用 Package/master_1.jpg 作為滿版背景 */
+        .hero-banner {
+            flex: 3;
+            /* 加上 linear-gradient 遮罩，確保主視覺照片即使太亮，白字依然清晰 */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('Package/master1.png') no-repeat center center;
+            background-size: cover; /* 確保圖片縮放時完美填滿不變形 */
+            position: relative;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 40px;
+        }

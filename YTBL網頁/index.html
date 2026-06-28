@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YTBL 雲科籃球聯盟 | 2026-27 GAME ON</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. 全域變數與重設 (System Reset)
+           ========================================================================== */
+        :root {
+            --bg-dark: #000000;
+            --bg-card: #111111;
+            --neon-cyan: #00ffff;
+            --electric-blue: #0033ff;
+            --text-white: #ffffff;
+            --text-gray: #aaaaaa;
+            --font-sport: 'Montserrat', 'Noto Sans TC', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: var(--font-sport);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        ul { list-style: none; }
+
+        .section-title {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================================================
+           2. 導覽列 (Navbar) - Flexbox
+           ========================================================================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-dark);
+            padding: 15px 4%;
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            width: 100%;
+        }
+
+        .nav-logo {
+            font-weight: 900;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            color: var(--text-white);
+        }
+        .nav-logo span { color: var(--neon-cyan); }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-item a {
+            color: var(--text-white);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .nav-item a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .nav-socials {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-socials a {
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+        }
+
+        .nav-socials svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+        .nav-socials a:hover { color: var(--neon-cyan); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-white);
+        }
+
+        /* ==========================================================================
+           3. 主視覺輪播與新聞區 (Hero Slider & News)
+           ========================================================================== */
+        .hero-container {
+            display: flex;
+            width: 100%;
+            background-color: var(--bg-dark);
+        }
+
+        .hero-banner-wrapper {
+            flex: 3;
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide {
+            width: 33.333%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .slide-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            z-index: 2;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .slider-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+        .slider-btn-left { left: 20px; }
+        .slider-btn-right { right: 20px; }
+
+        .hero-news {
+            flex: 1;
+            background-color: var(--neon-cyan);
+            color: var(--bg-dark);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            border-bottom: 3px solid var(--bg-dark);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .news-item {
+            border-bottom: 1px solid rgba(0,0,0,0.15);
+            padding-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+
+        .ticker-bar {
+            display: block;
+            background-color: #00e5ff;
+            color: var(--bg-dark);
+            text-align: center;
+            padding: 8px 0;
+            font-weight: 900;
+            letter-spacing: 4px;
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           4. 戰績榜 (Standings)
+           ========================================================================== */
+        .standings-section {
+            padding: 60px 8%;
+            background: radial-gradient(circle at center, #050a1a 0%, var(--bg-dark) 100%);
+            position: relative;
+        }
+        .section-tag {
+            text-align: center;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .watermark-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12rem;
+            font-weight: 900;
+            color: rgba(0, 51, 255, 0.04);
+            z-index: 1;
+            letter-spacing: 20px;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .table-container {
+            position: relative;
+            z-index: 2;
+            border: 2px solid var(--electric-blue);
+            box-shadow: 0 0 20px rgba(0, 51, 255, 0.2);
+            overflow-x: auto;
+        }
+
+        .standings-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        .standings-table th {
+            background-color: rgba(0, 51, 255, 0.2);
+            color: var(--neon-cyan);
+            padding: 15px;
+            border-bottom: 2px solid var(--electric-blue);
+        }
+        .standings-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(0, 51, 255, 0.2);
+        }
+
+        .hidden-row { display: none; }
+
+        .more-btn {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: var(--neon-cyan);
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s;
+        }
+        .more-btn:hover { text-shadow: 0 0 10px var(--neon-cyan); }
+
+        /* ==========================================================================
+           5. 賽程資訊 (Schedule) - Grid 雙場地網格排版修正
+           ========================================================================== */
+        .schedule-section {
+            padding: 60px 8%;
+            background-color: var(--text-white);
+            color: var(--bg-dark);
+        }
+        .schedule-section .section-title { color: var(--electric-blue); }
+
+        /* 外層網格：分為左（B場地）右（C場地）兩大欄 */
+        .court-grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 25px;
+        }
+
+        .court-column h3 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--electric-blue);
+            border-bottom: 2px solid var(--electric-blue);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* 每個場地底下的賽程垂直排列 */
+        .match-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .match-card {
+            border: 2px solid var(--electric-blue);
+            border-radius: 4px;
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #fff;
+        }
+        .match-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            border: 1px solid var(--electric-blue);
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            color: var(--electric-blue);
+            font-weight: bold;
+        }
+        .match-time { text-align: right; font-size: 0.85rem; color: #666; font-weight: bold;}
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .vs-divider { color: var(--electric-blue); font-style: italic; }
+
+        /* ==========================================================================
+           6. 商品周邊 (Merchandise)
+           ========================================================================== */
+        .merch-section {
+            padding: 60px 8%;
+            background: linear-gradient(to bottom, var(--bg-dark) 0%, #0011aa 100%);
+        }
+        
+        .merch-flex {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+        
+        .product-img-box {
+            width: 100%;
+            height: 250px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .prod-title { font-size: 0.95rem; font-weight: bold; }
+
+        /* ==========================================================================
+           7. 聯盟夥伴 (Sponsors)
+           ========================================================================== */
+        .sponsors-section {
+            padding: 60px 8%;
+            background-color: var(--text-white);
+            color: var(--bg-dark);
+            text-align: center;
+        }
+        .sponsors-flex {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .sponsor-logo-placeholder {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #333;
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        .monster-brand { color: #3cd600; border-color: #3cd600; }
+
+        /* ==========================================================================
+           8. 頁尾 (Footer)
+           ========================================================================== */
+        .footer {
+            background-color: var(--bg-dark);
+            padding: 40px 8%;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-logo p { font-size: 0.8rem; color: var(--text-gray); }
+
+        /* ==========================================================================
+           9. 響應式斷點設計 (RWD)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .nav-menu, .nav-socials { display: none; }
+            .hamburger { display: flex; }
+            .hero-container { flex-direction: column; }
+            .hero-banner-wrapper { height: 250px; }
+            .court-grid-container { grid-template-columns: 1fr; gap: 30px; }
+            .merch-flex { flex-direction: column; }
+            .footer { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-logo">YT<span>BL</span></div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#about">關於聯盟</a></li>
+                <li class="nav-item"><a href="#standings">戰績榜</a></li>
+                <li class="nav-item"><a href="#schedule">賽程</a></li>
+                <li class="nav-item"><a href="#merch">周邊</a></li>
+                <li class="nav-item"><a href="#sponsors">贊助</a></li>
+            </ul>
+        </nav>
+        
+        <div class="nav-socials">
+            <a href="https://www.instagram.com/ytbl_official/" target="_blank" title="官方 Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@ytbl3810" target="_blank" title="官方 YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+    </header>
+
+    <main>
+        <div class="hero-container">
+            <div class="hero-banner-wrapper">
+                <button class="slider-btn slider-btn-left" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="slider-btn slider-btn-right" onclick="moveSlide(1)">&#10095;</button>
+                
+                <div class="slider-track" id="sliderTrack">
+                    <div class="slide">
+                        <img src="Package/master1.png" class="slide-bg-img" alt="主視覺一">
+                        <div class="slide-overlay"></div>
+                    </div>
+                    <div class="slide">
+                        <img src="Package/master2.PNG" class="slide-bg-img" alt="主視覺二">
+                        <div class="slide-overlay"></div>
+                    </div>
+                    <div class="slide">
+                        <img src="Package/master3.PNG" class="slide-bg-img" alt="主視覺三">
+                        <div class="slide-overlay"></div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="hero-news">
+                <h2 class="news-title">NEWS</h2>
+                <ul class="news-list">
+                    <li class="news-item">▶ 26-27球季正式開打</li>
+                    <li class="news-item">▶ 開幕戰由電子A對決資管</li>
+                    <li class="news-item">▶ 本週MVP得主出爐：陳小明</li>
+                    <li class="news-item">▶ 2026-27 賽程表公開</li>
+                </ul>
+            </aside>
+        </div>
+
+        <div class="ticker-bar">26-27 GAME ON</div>
+
+        <section id="standings" class="standings-section">
+            <div class="section-tag">▼ 26-27 ▼</div>
+            <h2 class="section-title">▶ 戰績</h2>
+            <div class="watermark-bg">YTBL</div>
+            <div class="table-container">
+                <table class="standings-table">
+                    <thead>
+                        <tr><th>排名</th><th>隊伍</th><th>勝場</th><th>敗場</th><th>勝率</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>機械工程A</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr><td>2</td><td>資訊管理</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr><td>3</td><td>電機工程</td><td>-</td><td>-</td><td>0</td></tr>
+                        
+                        <tr class="hidden-row"><td>4</td><td>電子工程A</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr class="hidden-row"><td>5</td><td>化材X材料碩</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr class="hidden-row"><td>6</td><td>營建工程</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr class="hidden-row"><td>7</td><td>工業工程與管理</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr class="hidden-row"><td>8</td><td>建築X機器人</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr class="hidden-row"><td>9</td><td>環境與安全衛生工程</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr class="hidden-row"><td>10</td><td>機械工程B</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr class="hidden-row"><td>11</td><td>電子工程B</td><td>-</td><td>-</td><td>0</td></tr>
+                        <tr class="hidden-row"><td>12</td><td>資訊工程</td><td>-</td><td>-</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="more-btn" id="toggleBtn" onclick="toggleStandings()">▼ 查看更多 ▼</div>
+        </section>
+
+        <section id="schedule" class="schedule-section">
+            <h2 class="section-title">▶ 賽程</h2>
+            
+            <div class="court-grid-container">
+                
+                <div class="court-column">
+                    <h3>B 場地</h3>
+                    <div class="match-list">
+                        <div class="match-card">
+                            <div class="match-tag">A組</div>
+                            <div class="match-time">18:00</div>
+                            <div class="match-teams"><span>機械A</span><span class="vs-divider">VS</span><span>電子A</span></div>
+                        </div>
+                        <div class="match-card">
+                            <div class="match-tag">B組</div>
+                            <div class="match-time">19:20</div>
+                            <div class="match-teams"><span>化材</span><span class="vs-divider">VS</span><span>資工</span></div>
+                        </div>
+                        <div class="match-card">
+                            <div class="match-tag">C組</div>
+                            <div class="match-time">20:40</div>
+                            <div class="match-teams"><span>機械B</span><span class="vs-divider">VS</span><span>工管</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="court-column">
+                    <h3>C 場地</h3>
+                    <div class="match-list">
+                        <div class="match-card">
+                            <div class="match-tag">A組</div>
+                            <div class="match-time">18:00</div>
+                            <div class="match-teams"><span>電機</span><span class="vs-divider">VS</span><span>資管</span></div>
+                        </div>
+                        <div class="match-card">
+                            <div class="match-tag">B組</div>
+                            <div class="match-time">19:20</div>
+                            <div class="match-teams"><span>營建</span><span class="vs-divider">VS</span><span>建築</span></div>
+                        </div>
+                        <div class="match-card">
+                            <div class="match-tag">C組</div>
+                            <div class="match-time">20:40</div>
+                            <div class="match-teams"><span>環安</span><span class="vs-divider">VS</span><span>電子B</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="merch" class="merch-section">
+            <h2 class="section-title">▶ 周邊</h2>
+            <div class="merch-flex">
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Package/master4.png" alt="紀念球"></div>
+                    <p class="prod-title">2627 紀念球</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Package/master5.png" alt="短T"></div>
+                    <p class="prod-title">ALLSTAR 紀念短T</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Package/master6.png" alt="襪套組"></div>
+                    <p class="prod-title">中筒襪套組</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sponsors" class="sponsors-section">
+            <h2 class="section-title">▶ 聯盟夥伴 ◀</h2>
+            <div class="sponsors-flex">
+                <div class="sponsor-logo-placeholder">TGF</div>
+                <div class="sponsor-logo-placeholder monster-brand">MONSTER ENERGY</div>
+                <div class="sponsor-logo-placeholder">GOHOOPS</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">YUNTECH BASKETBALL LEAGUE<p>雲科籃球聯盟</p></div>
+        <span style="font-size: 0.75rem; color:#aaa;">&copy; 2026 YTBL. All Rights Reserved.</span>
+    </footer>
+
+    <script>
+        // 輪播邏輯
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const track = document.getElementById('sliderTrack');
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            const percentage = -currentSlide * 33.333;
+            track.style.transform = `translateX(${percentage}%)`;
+        }
+
+        // 戰績榜「查看更多」展開/收合控制邏輯
+        let isExpanded = false;
+        function toggleStandings() {
+            const hiddenRows = document.querySelectorAll('.hidden-row');
+            const toggleBtn = document.getElementById('toggleBtn');
+            
+            isExpanded = !isExpanded;
+            
+            hiddenRows.forEach(row => {
+                row.style.display = isExpanded ? 'table-row' : 'none';
+            });
+            
+            toggleBtn.innerHTML = isExpanded ? '▲ 收合戰績 ▲' : '▼ 查看更多 ▼';
+        }
+    </script>
+</body>
+</html>
